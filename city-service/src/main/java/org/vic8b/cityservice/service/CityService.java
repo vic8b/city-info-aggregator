@@ -1,12 +1,32 @@
 package org.vic8b.cityservice.service;
 
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.vic8b.cityservice.client.GeocodingClient;
 import org.vic8b.cityservice.dto.CityDto;
+import org.vic8b.cityservice.dto.GeocodingResponseDto;
+import org.vic8b.cityservice.dto.GeocodingResultDto;
+import org.vic8b.cityservice.exception.CityNotFoundException;
+import org.vic8b.cityservice.mapper.GeocodingMapper;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class CityService {
-    // TODO: Replace stub data with external API integration.
+    private static final int SEARCH_RESULT_LIMIT = 1;
+
+    private final GeocodingClient geocodingClient;
+    private final GeocodingMapper geocodingMapper;
+
     public CityDto getCityInfo(String query) {
-        return new CityDto("Kraków", "PL", 50.0614, 19.9383);
+        log.info("Finding city for query: {}", query);
+        GeocodingResponseDto response = geocodingClient.search(query, SEARCH_RESULT_LIMIT);
+        if (response.results() == null || response.results().isEmpty()) {
+            throw new CityNotFoundException(query);
+        }
+        GeocodingResultDto result = response.results().getFirst();
+        log.info("Found city {} ({}) for query {}", result.name(), result.countryCode(), query);
+        return geocodingMapper.toCityDto(result);
     }
 }
