@@ -1,4 +1,4 @@
-package org.vic8b.weatherservice.dto;
+package org.vic8b.weatherservice.dto.local;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
