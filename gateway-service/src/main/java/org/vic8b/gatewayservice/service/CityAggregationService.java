@@ -8,6 +8,7 @@ import org.vic8b.gatewayservice.client.InfoServiceClient;
 import org.vic8b.gatewayservice.client.WeatherServiceClient;
 import org.vic8b.gatewayservice.dto.AggregatedCityDto;
 import org.vic8b.gatewayservice.dto.MetaDto;
+import org.vic8b.gatewayservice.dto.ServiceResponseDto;
 import org.vic8b.gatewayservice.dto.city.CityDto;
 import org.vic8b.gatewayservice.dto.info.AttractionDto;
 import org.vic8b.gatewayservice.dto.info.FxDto;
@@ -27,14 +28,22 @@ public class CityAggregationService {
     private final InfoServiceClient infoServiceClient;
 
     public AggregatedCityDto getCityInfo(String city, String lang, String units) {
+        log.info("Getting city info for city: {}, language: {}, units: {}", city, lang, units);
         Instant requestedAt = Instant.now();
-        CityDto cityData = cityServiceClient.getCity(city);
-        WeatherDto weatherData = weatherServiceClient.getWeather(cityData.lat(), cityData.lon(), units);
-        List<AttractionDto> attractionInfo = infoServiceClient.getAttractions(cityData.lat(), cityData.lon(), lang,
-                ATTRACTIONS_LIMIT);
+        log.debug("Fetching city data");
+        ServiceResponseDto<CityDto> cityResponse = cityServiceClient.getCity(city);
+        CityDto cityData = cityResponse.data();
+        log.debug("Fetching weather data");
+        ServiceResponseDto<WeatherDto> weatherResponse = weatherServiceClient.getWeather(cityData.lat(), cityData.lon(), units);
+        log.debug("Fetching attraction data");
+        ServiceResponseDto<List<AttractionDto>> infoResponse = infoServiceClient.getAttractions(cityData.lat(),
+                cityData.lon(), lang, ATTRACTIONS_LIMIT);
+        log.debug("Fetching exchange rates");
         FxDto fxData = infoServiceClient.getFx(cityData.country());
-        //TODO SOURCES
-        MetaDto meta = new MetaDto(requestedAt, List.of());
-        return new AggregatedCityDto(cityData, weatherData, attractionInfo, fxData, meta);
+        List<String> sources = List.of(cityResponse.source(), weatherResponse.source(), infoResponse.source(),
+                fxData.source());
+        MetaDto meta = new MetaDto(requestedAt, sources);
+        log.info("Successfully aggregated data for city: {}, sources: {}", city, sources);
+        return new AggregatedCityDto(cityData, weatherResponse.data(), infoResponse.data(), fxData, meta);
     }
 }

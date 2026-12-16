@@ -7,6 +7,7 @@ import org.vic8b.cityservice.client.GeocodingClient;
 import org.vic8b.cityservice.dto.CityDto;
 import org.vic8b.cityservice.dto.GeocodingResponseDto;
 import org.vic8b.cityservice.dto.GeocodingResultDto;
+import org.vic8b.cityservice.dto.ServiceResponseDto;
 import org.vic8b.cityservice.exception.CityNotFoundException;
 import org.vic8b.cityservice.mapper.GeocodingMapper;
 
@@ -15,11 +16,12 @@ import org.vic8b.cityservice.mapper.GeocodingMapper;
 @Slf4j
 public class CityService {
     private static final int SEARCH_RESULT_LIMIT = 1;
+    private static final String SOURCE = "Open-Meteo Geocoding";
 
     private final GeocodingClient geocodingClient;
     private final GeocodingMapper geocodingMapper;
 
-    public CityDto getCityInfo(String query) {
+    public ServiceResponseDto<CityDto> getCityInfo(String query) {
         log.info("Finding city for query: {}", query);
         GeocodingResponseDto response = geocodingClient.search(query, SEARCH_RESULT_LIMIT);
         if (response.results() == null || response.results().isEmpty()) {
@@ -27,6 +29,7 @@ public class CityService {
         }
         GeocodingResultDto result = response.results().getFirst();
         log.info("Found city {} ({}) for query {}", result.name(), result.countryCode(), query);
-        return geocodingMapper.toCityDto(result);
+        CityDto cityDto = geocodingMapper.toCityDto(result);
+        return new ServiceResponseDto<>(cityDto, SOURCE);
     }
 }

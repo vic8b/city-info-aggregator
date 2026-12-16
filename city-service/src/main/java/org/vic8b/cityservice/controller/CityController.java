@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.vic8b.cityservice.dto.CityDto;
+import org.vic8b.cityservice.dto.ServiceResponseDto;
 import org.vic8b.cityservice.service.CityService;
 
 @RestController
@@ -15,7 +16,7 @@ public class CityController {
     private final CityService cityService;
 
     @GetMapping
-    public CityDto getCityInfo(@RequestParam String query) {
+    public ServiceResponseDto<CityDto> getCityInfo(@RequestParam String query) {
         return cityService.getCityInfo(query);
     }
 }
