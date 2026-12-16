@@ -1,7 +1,7 @@
 package org.vic8b.infoservice.service;
 
 import org.springframework.stereotype.Service;
-import org.vic8b.infoservice.dto.FxDto;
+import org.vic8b.infoservice.dto.local.FxDto;
 
 import java.math.BigDecimal;
 import java.util.Map;

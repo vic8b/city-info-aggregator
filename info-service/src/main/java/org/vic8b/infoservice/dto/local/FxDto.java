@@ -1,4 +1,4 @@
-package org.vic8b.infoservice.dto;
+package org.vic8b.infoservice.dto.local;
 
 import java.math.BigDecimal;
 import java.util.Map;

@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.vic8b.infoservice.dto.AttractionDto;
+import org.vic8b.infoservice.dto.local.AttractionDto;
 import org.vic8b.infoservice.service.InfoService;
 
 import java.util.List;

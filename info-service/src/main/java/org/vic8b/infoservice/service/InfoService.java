@@ -1,15 +1,47 @@
 package org.vic8b.infoservice.service;
 
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.vic8b.infoservice.dto.AttractionDto;
+import org.vic8b.infoservice.client.AttractionsClient;
+import org.vic8b.infoservice.dto.client.AttractionResultDto;
+import org.vic8b.infoservice.dto.local.AttractionDto;
+import org.vic8b.infoservice.mapper.AttractionsMapper;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class InfoService {
-    // TODO: Replace stub data with external API integration.
+    private static final int RADIUS = 2000;
+    private static final int RATE = 2;
+    private static final String FORMAT = "json";
+
+    private final AttractionsClient attractionsClient;
+    private final AttractionsMapper attractionsMapper;
+
+    @Value("${opentripmap.api-key}")
+    private String apiKey;
+
     public List<AttractionDto> getAttractionInfo(Double lat, Double lon, String lang, Long limit) {
-        return List.of(new AttractionDto("Rynek główny", "Największy średniowieczny rynek w Europie.",
-                "...", "..."));
+        log.info("Finding attractions for latitude: {}, longitude: {}, lang: {}, limit: {}", lat, lon, lang, limit);
+        String language = resolveLanguage(lang);
+        List<AttractionResultDto> attractionResultDtos = attractionsClient.searchAttractions(language, lat, lon, RADIUS,
+                limit, RATE, FORMAT, apiKey);
+        log.info("Found {} attraction result for latitude: {}, longitude: {}", attractionResultDtos.size(), lat, lon);
+        return attractionResultDtos.stream()
+                .map(AttractionResultDto::xid)
+                .map(xid -> attractionsClient.getAttractionDetails(language, xid, apiKey))
+                .map(attractionsMapper::toAttractionDto)
+                .toList();
+    }
+
+    private static String resolveLanguage(String lang) {
+        return switch (lang) {
+            case "ru" -> "ru";
+            default -> "en";
+        };
     }
 }
