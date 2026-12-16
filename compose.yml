@@ -1,0 +1,27 @@
+services:
+  gateway-service:
+    build: ./gateway-service
+    ports:
+      - "8080:8080"
+    environment:
+        CITY_SERVICE_URL: http://city-service:8081
+        WEATHER_SERVICE_URL: http://weather-service:8083
+        INFO_SERVICE_URL: http://info-service:8082
+    depends_on:
+      - city-service
+      - info-service
+      - weather-service
+
+  city-service:
+    container_name: city-service
+    build: ./city-service
+
+  info-service:
+    container_name: info-service
+    build: ./info-service
+    environment:
+      OPENTRIPMAP_API_KEY: ${OPENTRIPMAP_API_KEY}
+
+  weather-service:
+    container_name: weather-service
+    build: ./weather-service
