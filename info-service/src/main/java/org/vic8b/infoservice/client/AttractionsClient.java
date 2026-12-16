@@ -4,8 +4,8 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.vic8b.infoservice.dto.client.AttractionDetailsDto;
-import org.vic8b.infoservice.dto.client.AttractionResultDto;
+import org.vic8b.infoservice.dto.client.attraction.AttractionDetailsDto;
+import org.vic8b.infoservice.dto.client.attraction.AttractionResultDto;
 
 import java.util.List;
 

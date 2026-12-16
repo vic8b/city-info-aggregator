@@ -1,4 +1,4 @@
-package org.vic8b.infoservice.dto.client;
+package org.vic8b.infoservice.dto.client.attraction;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

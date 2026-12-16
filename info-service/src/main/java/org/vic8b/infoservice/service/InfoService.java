@@ -5,7 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.vic8b.infoservice.client.AttractionsClient;
-import org.vic8b.infoservice.dto.client.AttractionResultDto;
+import org.vic8b.infoservice.dto.client.attraction.AttractionResultDto;
 import org.vic8b.infoservice.dto.local.AttractionDto;
 import org.vic8b.infoservice.mapper.AttractionsMapper;
 

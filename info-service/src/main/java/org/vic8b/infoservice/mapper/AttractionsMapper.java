@@ -2,7 +2,7 @@ package org.vic8b.infoservice.mapper;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.vic8b.infoservice.dto.client.AttractionDetailsDto;
+import org.vic8b.infoservice.dto.client.attraction.AttractionDetailsDto;
 import org.vic8b.infoservice.dto.local.AttractionDto;
 
 @Mapper(componentModel = "spring")
