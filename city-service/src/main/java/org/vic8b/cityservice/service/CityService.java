@@ -8,7 +8,7 @@ import org.vic8b.cityservice.dto.CityDto;
 import org.vic8b.cityservice.dto.GeocodingResponseDto;
 import org.vic8b.cityservice.dto.GeocodingResultDto;
 import org.vic8b.cityservice.dto.ServiceResponseDto;
-import org.vic8b.cityservice.exception.CityNotFoundException;
+import org.vic8b.cityservice.exception.client.CityNotFoundException;
 import org.vic8b.cityservice.mapper.GeocodingMapper;
 
 @Service
