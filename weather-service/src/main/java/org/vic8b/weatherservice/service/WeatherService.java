@@ -7,7 +7,7 @@ import org.vic8b.weatherservice.client.WeatherForecastClient;
 import org.vic8b.weatherservice.dto.local.ServiceResponseDto;
 import org.vic8b.weatherservice.dto.local.WeatherDto;
 import org.vic8b.weatherservice.dto.client.WeatherResponseDto;
-import org.vic8b.weatherservice.exception.InvalidUnitsException;
+import org.vic8b.weatherservice.exception.local.InvalidUnitsException;
 import org.vic8b.weatherservice.mapper.WeatherForecastMapper;
 
 @Service
