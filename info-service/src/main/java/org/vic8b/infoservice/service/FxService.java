@@ -6,8 +6,8 @@ import org.springframework.stereotype.Service;
 import org.vic8b.infoservice.client.FrankfurterClient;
 import org.vic8b.infoservice.dto.client.fx.FxRateResponseDto;
 import org.vic8b.infoservice.dto.local.FxDto;
-import org.vic8b.infoservice.exception.InvalidCountryCodeException;
-import org.vic8b.infoservice.exception.LocalCurrencyNotFoundException;
+import org.vic8b.infoservice.exception.local.InvalidCountryCodeException;
+import org.vic8b.infoservice.exception.local.LocalCurrencyNotFoundException;
 import org.vic8b.infoservice.mapper.FxMapper;
 
 import java.math.BigDecimal;
