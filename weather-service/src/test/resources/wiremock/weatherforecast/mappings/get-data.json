@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/forecast",
+    "queryParameters": {
+      "latitude": {
+        "equalTo": "53.24"
+      },
+      "longitude": {
+        "equalTo": "23.43"
+      },
+      "temperature_unit": {
+        "equalTo": "celsius"
+      },
+      "current": {
+        "equalTo": "temperature_2m,apparent_temperature,weather_code"
+      },
+      "hourly": {
+        "equalTo": "temperature_2m"
+      },
+      "forecast_hours": {
+        "equalTo": "6"
+      },
+      "timezone": {
+        "equalTo": "GMT"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "data/data.json"
+  }
+}
