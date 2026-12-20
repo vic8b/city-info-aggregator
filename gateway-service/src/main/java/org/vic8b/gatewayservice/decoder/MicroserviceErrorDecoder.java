@@ -25,7 +25,7 @@ public class MicroserviceErrorDecoder implements ErrorDecoder {
         return switch (httpStatus) {
             case BAD_REQUEST, NOT_FOUND, UNPROCESSABLE_CONTENT, BAD_GATEWAY, SERVICE_UNAVAILABLE, GATEWAY_TIMEOUT ->
                     new MicroserviceClientException(extractMessage(exception), httpStatus, service);
-            default -> new MicroserviceClientException("Unexpected error occurred while communicating with Geocoding API",
+            default -> new MicroserviceClientException("Unexpected error occurred while communicating with a microservice",
                     HttpStatus.BAD_GATEWAY, service) {
             };
         };
