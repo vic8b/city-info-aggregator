@@ -1,0 +1,67 @@
+package org.vic8b.weatherservice.mapper;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.vic8b.weatherservice.dto.local.ForecastHourDto;
+import org.vic8b.weatherservice.dto.client.HourlyWeatherDto;
+import org.vic8b.weatherservice.dto.local.WeatherDto;
+import org.vic8b.weatherservice.dto.client.WeatherResponseDto;
+
+import java.time.ZoneOffset;
+import java.util.List;
+import java.util.stream.IntStream;
+
+@Mapper(componentModel = "spring")
+public interface WeatherForecastMapper {
+    @Mapping(target = "temp", source = "current.temperature")
+    @Mapping(target = "feelsLike", source = "current.apparentTemperature")
+    @Mapping(target = "condition", source = "current.weatherCode")
+    @Mapping(target = "forecastHours", source = "hourly")
+    WeatherDto toWeatherDto(WeatherResponseDto responseDto);
+
+    default List<ForecastHourDto> toForecastHours(HourlyWeatherDto hourly) {
+        return IntStream.range(0, hourly.time().size())
+                .mapToObj(i -> new ForecastHourDto(hourly.time().get(i).toInstant(ZoneOffset.UTC),
+                        hourly.temperature().get(i)))
+                .toList();
+    }
+
+    default String toCondition(Integer weatherCode) {
+        if (weatherCode == null) {
+            return "Unknown";
+        }
+
+        return switch (weatherCode) {
+            case 0 -> "Clear sky";
+            case 1 -> "Mainly clear";
+            case 2 -> "Partly cloudy";
+            case 3 -> "Overcast";
+            case 45 -> "Fog";
+            case 48 -> "Depositing rime fog";
+            case 51 -> "Light drizzle";
+            case 53 -> "Moderate drizzle";
+            case 55 -> "Dense drizzle";
+            case 56 -> "Light freezing drizzle";
+            case 57 -> "Dense freezing drizzle";
+            case 61 -> "Slight rain";
+            case 63 -> "Moderate rain";
+            case 65 -> "Heavy rain";
+            case 66 -> "Light freezing rain";
+            case 67 -> "Heavy freezing rain";
+            case 71 -> "Slight snowfall";
+            case 73 -> "Moderate snowfall";
+            case 75 -> "Heavy snowfall";
+            case 77 -> "Snow grains";
+            case 80 -> "Slight rain showers";
+            case 81 -> "Moderate rain showers";
+            case 82 -> "Violent rain showers";
+            case 85 -> "Slight snow showers";
+            case 86 -> "Heavy snow showers";
+            case 95 -> "Thunderstorm";
+            case 96 -> "Thunderstorm with slight hail";
+            case 97 -> "Heavy thunderstorm";
+            case 99 -> "Thunderstorm with heavy hail";
+            default -> "Unknown";
+        };
+    }
+}
