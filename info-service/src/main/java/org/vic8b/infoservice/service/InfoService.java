@@ -9,18 +9,16 @@ import org.vic8b.infoservice.dto.client.attraction.AttractionResultDto;
 import org.vic8b.infoservice.dto.local.AttractionDto;
 import org.vic8b.infoservice.dto.local.ServiceResponseDto;
 import org.vic8b.infoservice.mapper.AttractionsMapper;
+import org.vic8b.infoservice.model.OpenTripMapLanguage;
 
 import java.util.List;
+
+import static org.vic8b.infoservice.constant.AttractionConstants.*;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class InfoService {
-    private static final int RADIUS = 2000;
-    private static final int RATE = 2;
-    private static final String FORMAT = "json";
-    private static final String SOURCE = "OpenTripMap";
-
     private final AttractionsClient attractionsClient;
     private final AttractionsMapper attractionsMapper;
 
@@ -29,7 +27,7 @@ public class InfoService {
 
     public ServiceResponseDto<List<AttractionDto>> getAttractionInfo(Double lat, Double lon, String lang, Long limit) {
         log.info("Finding attractions for latitude: {}, longitude: {}, lang: {}, limit: {}", lat, lon, lang, limit);
-        String language = resolveLanguage(lang);
+        String language = OpenTripMapLanguage.fromValue(lang).getCode();
         List<AttractionResultDto> attractionResultDtos = attractionsClient.searchAttractions(language, lat, lon, RADIUS,
                 limit, RATE, FORMAT, apiKey);
         log.info("Found {} attraction result for latitude: {}, longitude: {}", attractionResultDtos.size(), lat, lon);
@@ -39,12 +37,5 @@ public class InfoService {
                 .map(attractionsMapper::toAttractionDto)
                 .toList();
         return new ServiceResponseDto<>(attractions, SOURCE);
-    }
-
-    private static String resolveLanguage(String lang) {
-        return switch (lang) {
-            case "ru" -> "ru";
-            default -> "en";
-        };
     }
 }

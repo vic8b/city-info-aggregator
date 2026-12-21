@@ -10,12 +10,12 @@ import tools.jackson.databind.json.JsonMapper;
 @Configuration
 public class FeignClientConfig {
     @Bean
-    ErrorDecoder microservicesErrorDecoder(JsonMapper jsonMapper) {
+    ErrorDecoder errorDecoder(JsonMapper jsonMapper) {
         return new MicroserviceErrorDecoder(jsonMapper);
     }
 
     @Bean
-    Retryer microservicesRetryer() {
+    Retryer retryer() {
         return Retryer.NEVER_RETRY;
     }
 }

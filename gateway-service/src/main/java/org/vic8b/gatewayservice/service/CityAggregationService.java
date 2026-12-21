@@ -17,12 +17,12 @@ import org.vic8b.gatewayservice.dto.weather.WeatherDto;
 import java.time.Instant;
 import java.util.List;
 
+import static org.vic8b.gatewayservice.constant.GatewayConstants.ATTRACTIONS_LIMIT;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class CityAggregationService {
-    private static final long ATTRACTIONS_LIMIT = 3L;
-
     private final CityServiceClient cityServiceClient;
     private final WeatherServiceClient weatherServiceClient;
     private final InfoServiceClient infoServiceClient;
@@ -30,15 +30,11 @@ public class CityAggregationService {
     public AggregatedCityDto getCityInfo(String city, String lang, String units) {
         log.info("Getting city info for city: {}, language: {}, units: {}", city, lang, units);
         Instant requestedAt = Instant.now();
-        log.debug("Fetching city data");
         ServiceResponseDto<CityDto> cityResponse = cityServiceClient.getCity(city);
         CityDto cityData = cityResponse.data();
-        log.debug("Fetching weather data");
         ServiceResponseDto<WeatherDto> weatherResponse = weatherServiceClient.getWeather(cityData.lat(), cityData.lon(), units);
-        log.debug("Fetching attraction data");
         ServiceResponseDto<List<AttractionDto>> infoResponse = infoServiceClient.getAttractions(cityData.lat(),
                 cityData.lon(), lang, ATTRACTIONS_LIMIT);
-        log.debug("Fetching exchange rates");
         FxDto fxData = infoServiceClient.getFx(cityData.country());
         List<String> sources = List.of(cityResponse.source(), weatherResponse.source(), infoResponse.source(),
                 fxData.source());

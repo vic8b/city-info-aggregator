@@ -11,13 +11,13 @@ import org.vic8b.cityservice.dto.ServiceResponseDto;
 import org.vic8b.cityservice.exception.client.CityNotFoundException;
 import org.vic8b.cityservice.mapper.GeocodingMapper;
 
+import static org.vic8b.cityservice.constant.GeocodingConstants.SEARCH_RESULT_LIMIT;
+import static org.vic8b.cityservice.constant.GeocodingConstants.SOURCE;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class CityService {
-    private static final int SEARCH_RESULT_LIMIT = 1;
-    private static final String SOURCE = "Open-Meteo Geocoding";
-
     private final GeocodingClient geocodingClient;
     private final GeocodingMapper geocodingMapper;
 

@@ -6,23 +6,20 @@ import org.springframework.stereotype.Service;
 import org.vic8b.infoservice.client.FrankfurterClient;
 import org.vic8b.infoservice.dto.client.fx.FxRateResponseDto;
 import org.vic8b.infoservice.dto.local.FxDto;
-import org.vic8b.infoservice.exception.local.InvalidCountryCodeException;
-import org.vic8b.infoservice.exception.local.LocalCurrencyNotFoundException;
 import org.vic8b.infoservice.mapper.FxMapper;
 
 import java.math.BigDecimal;
-import java.util.Currency;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
-import java.util.stream.Collectors;
+
+import static org.vic8b.infoservice.constant.FxConstants.TARGET_CURRENCIES;
+import static org.vic8b.infoservice.resolver.CurrencyResolver.resolveLocalCurrency;
+import static org.vic8b.infoservice.resolver.CurrencyResolver.resolveTargetCurrencies;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class FxService {
-    private static final List<String> TARGET_CURRENCIES = List.of("PLN", "EUR", "USD");
-
     private final FrankfurterClient frankfurterClient;
     private final FxMapper fxMapper;
 
@@ -37,27 +34,5 @@ public class FxService {
         }
         log.info("Found {} exchange rates for currency: {}", rates.size(), localCurrency);
         return fxMapper.toFxDto(localCurrency, rates);
-    }
-
-    private String resolveLocalCurrency(String country) {
-        if (country == null || !country.matches("[A-Za-z]{2}")) {
-            throw new InvalidCountryCodeException(country);
-        }
-        Currency currency;
-        try {
-            currency = Currency.getInstance(Locale.of("", country));
-        } catch (IllegalArgumentException exception) {
-            throw new InvalidCountryCodeException(country);
-        }
-        if (currency == null) {
-            throw new LocalCurrencyNotFoundException(country);
-        }
-        return currency.getCurrencyCode();
-    }
-
-    private String resolveTargetCurrencies(String localCurrency) {
-        return TARGET_CURRENCIES.stream()
-                .filter(currency -> !currency.equalsIgnoreCase(localCurrency))
-                .collect(Collectors.joining(","));
     }
 }
